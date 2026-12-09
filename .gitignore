@@ -1,0 +1,32 @@
+# --- Secrets (never commit) ---
+.env
+.env.*
+!.env.example
+
+# --- Private working files ---
+CLAUDE.md
+HANDOVER.md
+reference/
+handoff/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Runtime artefacts ---
+data/sessions/
+*.sqlite3
+logs/
+
+# --- OS / editor ---
+.DS_Store
+.idea/
+.vscode/

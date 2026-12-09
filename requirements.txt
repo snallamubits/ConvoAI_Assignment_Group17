@@ -1,0 +1,20 @@
+# Pinned for reproducibility. Tested with Python 3.12.13.
+# Install: python3.12 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt && pip install -e .
+
+# --- Runtime ---
+pydantic==2.14.4          # schema validation for every module interface
+python-dotenv==1.2.4      # loads .env (LLM provider, model, thresholds)
+numpy==2.5.5
+pandas==3.1.2             # statement ingestion
+scikit-learn==1.9.1       # TF-IDF + Logistic Regression intent classifier (M1)
+RapidFuzz==3.14.7         # fuzzy merchant matching (M1)
+google-genai==3.8.0       # official Google Gemini SDK (M4 provider layer)
+httpx2==2.18.1            # HTTP client used inside google-genai; the provider maps its errors
+streamlit==1.68.0         # chat UI (M4)
+fastapi==0.165.2          # optional callable /chat API (M4)
+uvicorn==0.56.0
+
+# --- Test / lint ---
+pytest==9.2.0
+httpx==0.29.0             # FastAPI TestClient
+ruff==0.17.6
