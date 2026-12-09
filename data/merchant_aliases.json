@@ -1,0 +1,30 @@
+{
+  "_doc": "Owner M1. canonical merchant -> aliases (matched in bank descriptors AND user text, as whole-token sequences), keywords (user text only, e.g. 'gym'), category, subscription_capable (a single charge may be a yearly/periodic plan), plans (public list prices used to spot a plan charge hidden among other spending).",
+  "merchants": {
+    "Netflix": {"aliases": ["NETFLIX"], "keywords": [], "category": "subscription", "subscription_capable": true, "plans": []},
+    "Spotify": {"aliases": ["SPOTIFY"], "keywords": ["music"], "category": "subscription", "subscription_capable": true, "plans": []},
+    "Jio": {"aliases": ["JIO", "RELIANCE JIO", "JIO PREPAID", "JIO POSTPAID"], "keywords": ["mobile recharge", "recharge", "phone bill", "mobile bill"], "category": "telecom", "subscription_capable": true, "plans": []},
+    "JioHotstar": {"aliases": ["JIOHOTSTAR", "HOTSTAR", "DISNEY HOTSTAR"], "keywords": ["disney"], "category": "subscription", "subscription_capable": true, "plans": [{"name": "Annual", "amount": "1499.00", "frequency": "yearly"}]},
+    "Amazon": {"aliases": ["AMAZON", "AMZN", "AMAZON PAY", "AMAZON PRIME"], "keywords": ["prime", "prime membership"], "category": "shopping", "subscription_capable": true, "plans": [{"name": "Prime", "amount": "1499.00", "frequency": "yearly"}, {"name": "Prime Lite", "amount": "799.00", "frequency": "yearly"}, {"name": "Prime monthly", "amount": "299.00", "frequency": "monthly"}]},
+    "Swiggy": {"aliases": ["SWIGGY", "SWIGGY ONE"], "keywords": ["food delivery"], "category": "food", "subscription_capable": true, "plans": []},
+    "Google": {"aliases": ["GOOGLE", "GOOGLE PLAY", "GOOGLE ONE", "YOUTUBE", "YOUTUBE PREMIUM"], "keywords": ["google storage", "yt premium"], "category": "subscription", "subscription_capable": true, "plans": []},
+    "Cult.fit": {"aliases": ["CULTFIT", "CUREFIT", "CURE FIT", "CULT FIT", "CULT"], "keywords": ["gym", "fitness"], "category": "fitness", "subscription_capable": true, "plans": []},
+    "Airtel": {"aliases": ["AIRTEL", "BHARTI AIRTEL"], "keywords": ["postpaid"], "category": "telecom", "subscription_capable": true, "plans": []},
+    "BESCOM": {"aliases": ["BESCOM"], "keywords": ["electricity", "electricity bill", "power bill", "current bill"], "category": "utility", "subscription_capable": true, "plans": []},
+    "ACT Fibernet": {"aliases": ["ACT FIBERNET", "ACT BROADBAND"], "keywords": ["broadband", "internet", "wifi", "fibernet"], "category": "utility", "subscription_capable": true, "plans": []},
+    "HDFC Bank Loan": {"aliases": ["HDFC BANK LOAN", "HDFC LOAN"], "keywords": ["car loan", "emi", "loan emi"], "category": "loan", "subscription_capable": true, "plans": []},
+    "SBI Home Loan": {"aliases": ["SBI HOME LOAN", "SBI LOAN"], "keywords": ["home loan", "emi", "housing loan"], "category": "loan", "subscription_capable": true, "plans": []},
+    "Sunrise PG Hostel": {"aliases": ["SUNRISE PG HOSTEL", "SUNRISE PG"], "keywords": ["rent", "hostel", "pg"], "category": "rent", "subscription_capable": true, "plans": []},
+    "Country Delight": {"aliases": ["COUNTRY DELIGHT", "COUNTRYDELIGHT"], "keywords": ["milk"], "category": "groceries", "subscription_capable": true, "plans": []},
+    "Green Valley School": {"aliases": ["GREEN VALLEY SCHOOL"], "keywords": ["school fees", "school", "fees"], "category": "education", "subscription_capable": true, "plans": []},
+    "LIC": {"aliases": ["LIC", "LIC OF INDIA"], "keywords": ["insurance", "life insurance"], "category": "insurance", "subscription_capable": true, "plans": []},
+    "Uber": {"aliases": ["UBER"], "keywords": ["cab"], "category": "transport", "subscription_capable": false, "plans": []},
+    "Zomato": {"aliases": ["ZOMATO"], "keywords": [], "category": "food", "subscription_capable": false, "plans": []},
+    "Third Wave Coffee": {"aliases": ["THIRD WAVE COFFEE"], "keywords": ["coffee"], "category": "food", "subscription_capable": false, "plans": []},
+    "Sapna Book House": {"aliases": ["SAPNA BOOK HOUSE"], "keywords": ["books"], "category": "education", "subscription_capable": false, "plans": []},
+    "Indian Oil": {"aliases": ["IOCL", "INDIAN OIL"], "keywords": ["fuel", "petrol"], "category": "transport", "subscription_capable": false, "plans": []},
+    "DMart": {"aliases": ["DMART", "AVENUE SUPERMARTS"], "keywords": [], "category": "groceries", "subscription_capable": false, "plans": []},
+    "BigBasket": {"aliases": ["BIGBASKET", "BIG BASKET"], "keywords": ["groceries"], "category": "groceries", "subscription_capable": false, "plans": []},
+    "Apollo Pharmacy": {"aliases": ["APOLLO PHARMACY"], "keywords": ["pharmacy", "medicines"], "category": "health", "subscription_capable": false, "plans": []}
+  }
+}
