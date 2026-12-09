@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="760" viewBox="0 0 1300 760" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <style>
+      .h{stroke:#333;stroke-width:1.5}
+      .m1{fill:#dbe9ff}.m2{fill:#dff3df}.m3{fill:#ffe9cc}.m4{fill:#eadcff}.ext{fill:#eeeeee}
+      .t{font-size:14px;font-weight:bold;text-anchor:middle}
+      .s{font-size:11.5px;text-anchor:middle}
+      .life{stroke:#888;stroke-width:1.2;stroke-dasharray:4 4}
+      .msg{stroke:#333;stroke-width:1.5;fill:none;marker-end:url(#a)}
+      .ret{stroke:#333;stroke-width:1.5;fill:none;stroke-dasharray:6 4;marker-end:url(#a)}
+      .l{font-size:12.5px;fill:#111}
+      .n{font-size:12px;fill:#333}
+    </style>
+  </defs>
+  <rect width="1300" height="760" fill="#fff"/>
+  <text x="650" y="28" font-size="19" font-weight="bold" text-anchor="middle">One turn: "it's yearly" while the bot is asking about Amazon Prime</text>
+  <!-- participants: x centres -->
+  <g>
+    <rect class="h ext" x="40" y="50" width="120" height="48" rx="8"/><text class="t" x="100" y="79">User</text>
+    <rect class="h m4" x="210" y="50" width="150" height="48" rx="8"/><text class="t" x="285" y="72">Streamlit UI</text><text class="s" x="285" y="89">M4</text>
+    <rect class="h m3" x="410" y="50" width="170" height="48" rx="8"/><text class="t" x="495" y="72">DialogueManager</text><text class="s" x="495" y="89">M3</text>
+    <rect class="h m1" x="630" y="50" width="150" height="48" rx="8"/><text class="t" x="705" y="72">HybridNLU</text><text class="s" x="705" y="89">M1</text>
+    <rect class="h m4" x="830" y="50" width="150" height="48" rx="8"/><text class="t" x="905" y="72">LLMClient</text><text class="s" x="905" y="89">M4 → Gemini</text>
+    <rect class="h m3" x="1030" y="50" width="230" height="48" rx="8"/><text class="t" x="1145" y="72">corrections + monthly</text><text class="s" x="1145" y="89">M3 + M2 · SessionStore (M3)</text>
+  </g>
+  <line class="life" x1="100" y1="98" x2="100" y2="740"/>
+  <line class="life" x1="285" y1="98" x2="285" y2="740"/>
+  <line class="life" x1="495" y1="98" x2="495" y2="740"/>
+  <line class="life" x1="705" y1="98" x2="705" y2="740"/>
+  <line class="life" x1="905" y1="98" x2="905" y2="740"/>
+  <line class="life" x1="1145" y1="98" x2="1145" y2="740"/>
+
+  <path class="msg" d="M100,130 L283,130"/><text class="l" x="110" y="123">"it's yearly"</text>
+  <path class="msg" d="M285,165 L493,165"/><text class="l" x="295" y="158">handle_turn(state, text)</text>
+  <path class="msg" d="M495,200 L703,200"/><text class="l" x="505" y="193">understand(text, merchants, hint)</text>
+
+  <rect x="715" y="215" width="250" height="58" fill="#f7f7f7" stroke="#bbb"/>
+  <text class="n" x="723" y="233">normalise_text · extract_entities</text>
+  <text class="n" x="723" y="250">(regex amounts/months/frequency, RapidFuzz)</text>
+  <text class="n" x="723" y="267">TF-IDF + LR → intent, confidence</text>
+
+  <rect x="600" y="288" width="420" height="104" fill="none" stroke="#999" stroke-dasharray="3 3"/>
+  <text class="n" x="608" y="304" font-weight="bold">alt  confidence &lt; 0.50 and LLM on</text>
+  <path class="msg" d="M705,328 L903,328"/><text class="l" x="712" y="321">generate_json(prompt, LLMIntentOutput)</text>
+  <path class="ret" d="M905,370 L707,370"/><text class="l" x="712" y="363">validated JSON, or LLMError → NLP fallback</text>
+
+  <path class="ret" d="M705,425 L497,425"/><text class="l" x="510" y="418">NLUResult(set_frequency, yearly, source)</text>
+
+  <rect x="290" y="438" width="200" height="72" fill="#f7f7f7" stroke="#bbb"/>
+  <text class="n" x="298" y="456">pending slot? no</text>
+  <text class="n" x="298" y="473">resolve_targets: no merchant</text>
+  <text class="n" x="298" y="490">named → current question</text>
+  <text class="n" x="298" y="505">(Amazon Prime)</text>
+
+  <path class="msg" d="M495,540 L1143,540"/><text class="l" x="620" y="533">set_frequency(state, "amazon-prime", yearly): snapshot for undo, apply, recompute</text>
+  <path class="ret" d="M1145,575 L497,575"/><text class="l" x="640" y="568">Change: monthly total ₹16,434.75 → ₹16,559.67, next question</text>
+  <rect x="290" y="588" width="200" height="40" fill="#f7f7f7" stroke="#bbb"/>
+  <text class="n" x="298" y="605">change_reply template</text><text class="n" x="298" y="621">(+ number-checked rephrase)</text>
+  <path class="msg" d="M495,650 L1143,650"/><text class="l" x="760" y="643">SessionStore.save(state)</text>
+  <path class="ret" d="M495,685 L287,685"/><text class="l" x="305" y="678">BotReply(text, table, attachment)</text>
+  <path class="ret" d="M285,720 L102,720"/><text class="l" x="110" y="713">reply + caption + state panel</text>
+</svg>

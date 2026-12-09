@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1310" height="720" viewBox="0 0 1310 720" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <style>
+      .box{stroke:#333;stroke-width:1.5;rx:10}
+      .m1{fill:#dbe9ff}.m2{fill:#dff3df}.m3{fill:#ffe9cc}.m4{fill:#eadcff}.ext{fill:#eeeeee}
+      .t{font-size:15px;font-weight:bold;text-anchor:middle}
+      .s{font-size:12.5px;text-anchor:middle;fill:#222}
+      .l{font-size:12px;fill:#333}
+      .e{stroke:#333;stroke-width:1.6;fill:none;marker-end:url(#a)}
+      .d{stroke:#333;stroke-width:1.6;fill:none;stroke-dasharray:6 4;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="1310" height="720" fill="#ffffff"/>
+  <text x="655" y="30" font-size="19" font-weight="bold" text-anchor="middle">RecurTrack: high-level architecture and module ownership</text>
+
+  <!-- User -->
+  <rect class="box ext" x="30" y="270" width="100" height="60"/>
+  <text class="t" x="80" y="306">User</text>
+
+  <!-- M4 UI and API -->
+  <rect class="box m4" x="170" y="110" width="180" height="70"/>
+  <text class="t" x="260" y="140">FastAPI</text><text class="s" x="260" y="160">api.py · /chat (M4)</text>
+  <rect class="box m4" x="170" y="255" width="180" height="90"/>
+  <text class="t" x="260" y="285">Streamlit UI</text><text class="s" x="260" y="305">ui/streamlit_app.py</text><text class="s" x="260" y="323">chat, sidebar, state (M4)</text>
+
+  <!-- M3 -->
+  <rect class="box m3" x="420" y="240" width="210" height="110"/>
+  <text class="t" x="525" y="272">Dialogue manager</text><text class="s" x="525" y="292">dialogue/manager.py</text><text class="s" x="525" y="310">policies.py · corrections.py</text><text class="s" x="525" y="328">state.py (M3)</text>
+  <rect class="box m3" x="420" y="410" width="210" height="70"/>
+  <text class="t" x="525" y="440">Responses</text><text class="s" x="525" y="460">dialogue/responses.py (M3)</text>
+  <rect class="box m3" x="170" y="430" width="180" height="70"/>
+  <text class="t" x="260" y="460">SessionStore</text><text class="s" x="260" y="480">SQLite · store.py (M3)</text>
+
+  <!-- M1 -->
+  <rect class="box m1" x="710" y="85" width="200" height="95"/>
+  <text class="t" x="810" y="115">Hybrid NLU</text><text class="s" x="810" y="135">nlu/hybrid.py, classifier.py</text><text class="s" x="810" y="153">entities.py (M1)</text><text class="s" x="810" y="170">TF-IDF + LR, regex</text>
+  <rect class="box m1" x="965" y="480" width="200" height="75"/>
+  <text class="t" x="1065" y="510">Merchant normaliser</text><text class="s" x="1065" y="530">nlu/merchant_normaliser.py</text><text class="s" x="1065" y="546">aliases + RapidFuzz (M1)</text>
+
+  <!-- M2 -->
+  <rect class="box m2" x="710" y="465" width="200" height="105"/>
+  <text class="t" x="810" y="495">Detection engine</text><text class="s" x="810" y="515">detection/ingest, validate,</text><text class="s" x="810" y="532">grouping, recurrence,</text><text class="s" x="810" y="549">monthly, explain (M2)</text>
+  <rect class="box ext" x="710" y="625" width="200" height="50"/>
+  <text class="s" x="810" y="647" font-weight="bold">Statement CSV</text><text class="s" x="810" y="664">data/statements or upload</text>
+
+  <!-- M4 LLM -->
+  <rect class="box m4" x="965" y="75" width="190" height="110"/>
+  <text class="t" x="1060" y="105">LLM client</text><text class="s" x="1060" y="125">llm/client.py, providers.py</text><text class="s" x="1060" y="143">retries · JSON validation</text><text class="s" x="1060" y="161">circuit breaker (M4)</text>
+  <rect class="box ext" x="1185" y="60" width="110" height="60"/>
+  <text class="s" x="1240" y="85" font-weight="bold">Google Gemini</text><text class="s" x="1240" y="103">3.1-flash-lite</text>
+  <rect class="box ext" x="1185" y="140" width="110" height="60"/>
+  <text class="s" x="1240" y="165" font-weight="bold">Mock provider</text><text class="s" x="1240" y="183">tests, demos</text>
+
+  <!-- edges -->
+  <path class="e" d="M130,300 L168,300"/>
+  <path class="e" d="M350,300 L418,300"/>
+  <path class="e" d="M350,160 L440,238"/>
+  <path class="e" d="M630,262 L708,150"/>
+  <text class="l" x="652" y="196" text-anchor="end">text, known merchants,</text><text class="l" x="652" y="211" text-anchor="end">context hint</text>
+  <path class="e" d="M720,182 L640,282"/>
+  <text class="l" x="700" y="245">NLUResult</text>
+  <path class="d" d="M910,140 L963,140"/>
+  <text class="l" x="937" y="108" text-anchor="middle">only if</text><text class="l" x="937" y="122" text-anchor="middle">&lt; 0.50</text>
+  <path class="d" d="M1155,105 L1183,92"/>
+  <path class="d" d="M1155,155 L1183,168"/>
+  <path class="e" d="M630,330 L708,500"/>
+  <text class="l" x="660" y="372">load / analyse</text>
+  <path class="e" d="M710,540 L636,345"/>
+  <text class="l" x="575" y="525">RecurringCandidate</text><text class="l" x="600" y="540">+ Evidence</text>
+  <path class="e" d="M910,517 L963,517"/>
+  <path class="e" d="M810,625 L810,572"/>
+  <path class="e" d="M525,350 L525,408"/>
+  <path class="d" d="M630,445 L1060,445 L1060,187"/>
+  <text class="l" x="760" y="438">optional rephrase (every number checked)</text>
+  <path class="e" d="M420,330 L352,450" marker-start="url(#a)"/>
+  <text class="l" x="292" y="400">save / resume</text>
+
+  <!-- legend -->
+  <g transform="translate(30,560)">
+    <text class="l" x="0" y="0" font-weight="bold">Legend</text>
+    <rect class="m1" x="0" y="12" width="16" height="16" stroke="#333"/><text class="l" x="24" y="25">M1 Bharath M: NLU</text>
+    <rect class="m2" x="0" y="36" width="16" height="16" stroke="#333"/><text class="l" x="24" y="49">M2 Rakeshkumar Pudi: detection</text>
+    <rect class="m3" x="0" y="60" width="16" height="16" stroke="#333"/><text class="l" x="24" y="73">M3 Saravanan Nallamuthu: dialogue</text>
+    <rect class="m4" x="0" y="84" width="16" height="16" stroke="#333"/><text class="l" x="24" y="97">M4 Shweta Gaur: UI, LLM layer, integration</text>
+    <path class="e" d="M330,20 L380,20"/><text class="l" x="390" y="24">every turn</text>
+    <path class="d" d="M330,48 L380,48"/><text class="l" x="390" y="52">only when needed</text>
+  </g>
+</svg>
