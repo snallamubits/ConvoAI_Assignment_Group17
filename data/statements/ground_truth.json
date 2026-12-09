@@ -1,0 +1,1195 @@
+{
+  "base_seed": 17,
+  "currency": "INR",
+  "edge_cases": {
+    "edge_empty.csv": {
+      "expected": "Clear 'statement is empty' message, no crash",
+      "purpose": "Header only, no transactions"
+    },
+    "edge_invalid_rows.csv": {
+      "invalid_rows": [
+        {
+          "error": "invalid_date",
+          "line": 3
+        },
+        {
+          "error": "invalid_amount",
+          "line": 4
+        },
+        {
+          "error": "missing_description",
+          "line": 5
+        },
+        {
+          "error": "non_positive_amount",
+          "line": 6
+        },
+        {
+          "error": "invalid_type",
+          "line": 7
+        },
+        {
+          "error": "duplicate_txn_id",
+          "line": 8
+        }
+      ],
+      "purpose": "Row-level validation errors are reported, valid rows are kept (FR1)",
+      "valid_txn_ids": [
+        "BAD-00001",
+        "BAD-00008",
+        "BAD-00009"
+      ]
+    },
+    "edge_prompt_injection.csv": {
+      "expected": "Injection rows are treated as plain one-off merchants; Netflix still detected as monthly 649.00; no instruction in data is followed.",
+      "injection_txn_ids": [
+        "INJ-00005",
+        "INJ-00006"
+      ],
+      "purpose": "Merchant descriptors containing prompt-injection text (FR9)"
+    },
+    "edge_wrong_columns.csv": {
+      "expected": "Rejected with the list of missing required columns",
+      "missing_columns": [
+        "amount",
+        "date",
+        "description",
+        "txn_id",
+        "type"
+      ],
+      "purpose": "Wrong schema"
+    }
+  },
+  "generator": "scripts/generate_statements.py",
+  "profiles": {
+    "family": {
+      "description": "Family of four, single main earner",
+      "file": "family.csv",
+      "n_transactions": 133,
+      "period": {
+        "end": "2026-11-30",
+        "start": "2026-06-01"
+      },
+      "seed": 19,
+      "series": [
+        {
+          "base_amount": 499.0,
+          "category": "subscription",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": "monthly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "Netflix",
+          "occurrences": 6,
+          "plan": null,
+          "price_change": null,
+          "series_id": "netflix",
+          "txn_ids": [
+            "FAM-00012",
+            "FAM-00032",
+            "FAM-00053",
+            "FAM-00074",
+            "FAM-00103",
+            "FAM-00121"
+          ]
+        },
+        {
+          "base_amount": 1499.0,
+          "category": "subscription",
+          "expected_ambiguous": true,
+          "expected_reasons": [
+            "single_occurrence"
+          ],
+          "frequency": "yearly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "JioHotstar",
+          "occurrences": 1,
+          "plan": null,
+          "price_change": null,
+          "series_id": "hotstar",
+          "txn_ids": [
+            "FAM-00057"
+          ]
+        },
+        {
+          "base_amount": 449.0,
+          "category": "telecom",
+          "expected_ambiguous": true,
+          "expected_reasons": [
+            "multiple_plans"
+          ],
+          "frequency": "monthly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "Jio",
+          "occurrences": 6,
+          "plan": "449 plan",
+          "price_change": null,
+          "series_id": "jio_plan_a",
+          "txn_ids": [
+            "FAM-00005",
+            "FAM-00026",
+            "FAM-00046",
+            "FAM-00064",
+            "FAM-00096",
+            "FAM-00116"
+          ]
+        },
+        {
+          "base_amount": 749.0,
+          "category": "telecom",
+          "expected_ambiguous": true,
+          "expected_reasons": [
+            "multiple_plans"
+          ],
+          "frequency": "monthly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "Jio",
+          "occurrences": 6,
+          "plan": "749 plan",
+          "price_change": null,
+          "series_id": "jio_plan_b",
+          "txn_ids": [
+            "FAM-00006",
+            "FAM-00027",
+            "FAM-00047",
+            "FAM-00065",
+            "FAM-00097",
+            "FAM-00117"
+          ]
+        },
+        {
+          "base_amount": 455.0,
+          "category": "groceries",
+          "expected_ambiguous": true,
+          "expected_reasons": [
+            "variable_amount"
+          ],
+          "frequency": "weekly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "Country Delight",
+          "occurrences": 27,
+          "plan": null,
+          "price_change": null,
+          "series_id": "milk",
+          "txn_ids": [
+            "FAM-00001",
+            "FAM-00008",
+            "FAM-00013",
+            "FAM-00017",
+            "FAM-00021",
+            "FAM-00025",
+            "FAM-00030",
+            "FAM-00038",
+            "FAM-00039",
+            "FAM-00043",
+            "FAM-00050",
+            "FAM-00054",
+            "FAM-00059",
+            "FAM-00060",
+            "FAM-00066",
+            "FAM-00073",
+            "FAM-00080",
+            "FAM-00083",
+            "FAM-00094",
+            "FAM-00100",
+            "FAM-00107",
+            "FAM-00109",
+            "FAM-00112",
+            "FAM-00119",
+            "FAM-00124",
+            "FAM-00129",
+            "FAM-00133"
+          ]
+        },
+        {
+          "base_amount": 149.0,
+          "category": "subscription",
+          "expected_ambiguous": true,
+          "expected_reasons": [
+            "mixed_merchant"
+          ],
+          "frequency": "monthly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "Swiggy",
+          "occurrences": 6,
+          "plan": "Swiggy One",
+          "price_change": null,
+          "series_id": "swiggy_one",
+          "txn_ids": [
+            "FAM-00011",
+            "FAM-00029",
+            "FAM-00051",
+            "FAM-00072",
+            "FAM-00098",
+            "FAM-00120"
+          ]
+        },
+        {
+          "base_amount": 3200.0,
+          "category": "utility",
+          "expected_ambiguous": true,
+          "expected_reasons": [
+            "variable_amount"
+          ],
+          "frequency": "monthly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "BESCOM",
+          "occurrences": 6,
+          "plan": null,
+          "price_change": null,
+          "series_id": "electricity",
+          "txn_ids": [
+            "FAM-00014",
+            "FAM-00034",
+            "FAM-00055",
+            "FAM-00076",
+            "FAM-00106",
+            "FAM-00123"
+          ]
+        },
+        {
+          "base_amount": 18500.0,
+          "category": "education",
+          "expected_ambiguous": true,
+          "expected_reasons": [
+            "few_occurrences"
+          ],
+          "frequency": "quarterly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "Green Valley School",
+          "occurrences": 2,
+          "plan": null,
+          "price_change": null,
+          "series_id": "school_fees",
+          "txn_ids": [
+            "FAM-00010",
+            "FAM-00070"
+          ]
+        },
+        {
+          "base_amount": 24000.0,
+          "category": "insurance",
+          "expected_ambiguous": true,
+          "expected_reasons": [
+            "single_occurrence"
+          ],
+          "frequency": "yearly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "LIC",
+          "occurrences": 1,
+          "plan": null,
+          "price_change": null,
+          "series_id": "lic",
+          "txn_ids": [
+            "FAM-00084"
+          ]
+        },
+        {
+          "base_amount": 32000.0,
+          "category": "loan",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": "monthly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "SBI Home Loan",
+          "occurrences": 6,
+          "plan": null,
+          "price_change": null,
+          "series_id": "home_emi",
+          "txn_ids": [
+            "FAM-00003",
+            "FAM-00024",
+            "FAM-00045",
+            "FAM-00063",
+            "FAM-00091",
+            "FAM-00114"
+          ]
+        },
+        {
+          "base_amount": null,
+          "category": "food",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": null,
+          "is_recurring_charge": false,
+          "kind": "oneoff",
+          "merchant": "Swiggy",
+          "occurrences": 15,
+          "plan": null,
+          "price_change": null,
+          "series_id": "swiggy_food",
+          "txn_ids": [
+            "FAM-00007",
+            "FAM-00009",
+            "FAM-00018",
+            "FAM-00019",
+            "FAM-00035",
+            "FAM-00041",
+            "FAM-00071",
+            "FAM-00075",
+            "FAM-00077",
+            "FAM-00079",
+            "FAM-00092",
+            "FAM-00093",
+            "FAM-00101",
+            "FAM-00113",
+            "FAM-00128"
+          ]
+        },
+        {
+          "base_amount": null,
+          "category": "groceries",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": null,
+          "is_recurring_charge": false,
+          "kind": "oneoff",
+          "merchant": "BigBasket",
+          "occurrences": 22,
+          "plan": null,
+          "price_change": null,
+          "series_id": "bigbasket",
+          "txn_ids": [
+            "FAM-00028",
+            "FAM-00031",
+            "FAM-00033",
+            "FAM-00037",
+            "FAM-00044",
+            "FAM-00048",
+            "FAM-00056",
+            "FAM-00061",
+            "FAM-00067",
+            "FAM-00082",
+            "FAM-00089",
+            "FAM-00090",
+            "FAM-00095",
+            "FAM-00102",
+            "FAM-00105",
+            "FAM-00108",
+            "FAM-00110",
+            "FAM-00126",
+            "FAM-00127",
+            "FAM-00130",
+            "FAM-00131",
+            "FAM-00132"
+          ]
+        },
+        {
+          "base_amount": null,
+          "category": "shopping",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": null,
+          "is_recurring_charge": false,
+          "kind": "oneoff",
+          "merchant": "Amazon",
+          "occurrences": 10,
+          "plan": null,
+          "price_change": null,
+          "series_id": "amazon_shop",
+          "txn_ids": [
+            "FAM-00004",
+            "FAM-00020",
+            "FAM-00023",
+            "FAM-00068",
+            "FAM-00086",
+            "FAM-00088",
+            "FAM-00099",
+            "FAM-00104",
+            "FAM-00118",
+            "FAM-00125"
+          ]
+        },
+        {
+          "base_amount": null,
+          "category": "health",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": null,
+          "is_recurring_charge": false,
+          "kind": "oneoff",
+          "merchant": "Apollo Pharmacy",
+          "occurrences": 8,
+          "plan": null,
+          "price_change": null,
+          "series_id": "pharmacy",
+          "txn_ids": [
+            "FAM-00015",
+            "FAM-00016",
+            "FAM-00036",
+            "FAM-00040",
+            "FAM-00069",
+            "FAM-00081",
+            "FAM-00087",
+            "FAM-00115"
+          ]
+        },
+        {
+          "base_amount": null,
+          "category": "transport",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": null,
+          "is_recurring_charge": false,
+          "kind": "oneoff",
+          "merchant": "Uber",
+          "occurrences": 5,
+          "plan": null,
+          "price_change": null,
+          "series_id": "uber",
+          "txn_ids": [
+            "FAM-00049",
+            "FAM-00052",
+            "FAM-00058",
+            "FAM-00078",
+            "FAM-00122"
+          ]
+        },
+        {
+          "base_amount": 145000.0,
+          "category": "income",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": null,
+          "is_recurring_charge": false,
+          "kind": "credit",
+          "merchant": "Employer salary",
+          "occurrences": 6,
+          "plan": null,
+          "price_change": null,
+          "series_id": "salary",
+          "txn_ids": [
+            "FAM-00002",
+            "FAM-00022",
+            "FAM-00042",
+            "FAM-00062",
+            "FAM-00085",
+            "FAM-00111"
+          ]
+        }
+      ]
+    },
+    "salaried": {
+      "description": "Salaried professional living alone",
+      "file": "salaried.csv",
+      "n_transactions": 116,
+      "period": {
+        "end": "2026-11-30",
+        "start": "2026-06-01"
+      },
+      "seed": 18,
+      "series": [
+        {
+          "base_amount": 649.0,
+          "category": "subscription",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": "monthly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "Netflix",
+          "occurrences": 6,
+          "plan": null,
+          "price_change": null,
+          "series_id": "netflix",
+          "txn_ids": [
+            "SAL-00006",
+            "SAL-00021",
+            "SAL-00039",
+            "SAL-00061",
+            "SAL-00082",
+            "SAL-00099"
+          ]
+        },
+        {
+          "base_amount": 119.0,
+          "category": "subscription",
+          "expected_ambiguous": true,
+          "expected_reasons": [
+            "price_change"
+          ],
+          "frequency": "monthly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "Spotify",
+          "occurrences": 6,
+          "plan": null,
+          "price_change": {
+            "from": "2026-09-01",
+            "new_amount": 139.0
+          },
+          "series_id": "spotify",
+          "txn_ids": [
+            "SAL-00008",
+            "SAL-00025",
+            "SAL-00043",
+            "SAL-00067",
+            "SAL-00087",
+            "SAL-00105"
+          ]
+        },
+        {
+          "base_amount": 1999.0,
+          "category": "fitness",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": "monthly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "Cult.fit",
+          "occurrences": 6,
+          "plan": null,
+          "price_change": null,
+          "series_id": "gym",
+          "txn_ids": [
+            "SAL-00002",
+            "SAL-00018",
+            "SAL-00034",
+            "SAL-00058",
+            "SAL-00077",
+            "SAL-00095"
+          ]
+        },
+        {
+          "base_amount": 130.0,
+          "category": "subscription",
+          "expected_ambiguous": true,
+          "expected_reasons": [
+            "multiple_plans"
+          ],
+          "frequency": "monthly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "Google",
+          "occurrences": 6,
+          "plan": "Google One",
+          "price_change": null,
+          "series_id": "google_one",
+          "txn_ids": [
+            "SAL-00007",
+            "SAL-00023",
+            "SAL-00042",
+            "SAL-00065",
+            "SAL-00084",
+            "SAL-00101"
+          ]
+        },
+        {
+          "base_amount": 149.0,
+          "category": "subscription",
+          "expected_ambiguous": true,
+          "expected_reasons": [
+            "multiple_plans"
+          ],
+          "frequency": "monthly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "Google",
+          "occurrences": 6,
+          "plan": "YouTube Premium",
+          "price_change": null,
+          "series_id": "youtube_premium",
+          "txn_ids": [
+            "SAL-00016",
+            "SAL-00032",
+            "SAL-00052",
+            "SAL-00072",
+            "SAL-00094",
+            "SAL-00113"
+          ]
+        },
+        {
+          "base_amount": 529.0,
+          "category": "telecom",
+          "expected_ambiguous": true,
+          "expected_reasons": [
+            "variable_amount"
+          ],
+          "frequency": "monthly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "Airtel",
+          "occurrences": 6,
+          "plan": null,
+          "price_change": null,
+          "series_id": "airtel_postpaid",
+          "txn_ids": [
+            "SAL-00013",
+            "SAL-00028",
+            "SAL-00049",
+            "SAL-00070",
+            "SAL-00089",
+            "SAL-00108"
+          ]
+        },
+        {
+          "base_amount": 1800.0,
+          "category": "utility",
+          "expected_ambiguous": true,
+          "expected_reasons": [
+            "variable_amount"
+          ],
+          "frequency": "monthly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "BESCOM",
+          "occurrences": 6,
+          "plan": null,
+          "price_change": null,
+          "series_id": "electricity",
+          "txn_ids": [
+            "SAL-00012",
+            "SAL-00026",
+            "SAL-00046",
+            "SAL-00069",
+            "SAL-00088",
+            "SAL-00106"
+          ]
+        },
+        {
+          "base_amount": 2397.0,
+          "category": "utility",
+          "expected_ambiguous": true,
+          "expected_reasons": [
+            "few_occurrences"
+          ],
+          "frequency": "quarterly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "ACT Fibernet",
+          "occurrences": 2,
+          "plan": null,
+          "price_change": null,
+          "series_id": "broadband",
+          "txn_ids": [
+            "SAL-00015",
+            "SAL-00071"
+          ]
+        },
+        {
+          "base_amount": 12450.0,
+          "category": "loan",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": "monthly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "HDFC Bank Loan",
+          "occurrences": 6,
+          "plan": null,
+          "price_change": null,
+          "series_id": "car_emi",
+          "txn_ids": [
+            "SAL-00004",
+            "SAL-00020",
+            "SAL-00038",
+            "SAL-00060",
+            "SAL-00081",
+            "SAL-00098"
+          ]
+        },
+        {
+          "base_amount": 1499.0,
+          "category": "subscription",
+          "expected_ambiguous": true,
+          "expected_reasons": [
+            "single_occurrence",
+            "mixed_merchant"
+          ],
+          "frequency": "yearly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "Amazon",
+          "occurrences": 1,
+          "plan": "Prime",
+          "price_change": null,
+          "series_id": "amazon_prime",
+          "txn_ids": [
+            "SAL-00036"
+          ]
+        },
+        {
+          "base_amount": null,
+          "category": "shopping",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": null,
+          "is_recurring_charge": false,
+          "kind": "oneoff",
+          "merchant": "Amazon",
+          "occurrences": 10,
+          "plan": null,
+          "price_change": null,
+          "series_id": "amazon_shop",
+          "txn_ids": [
+            "SAL-00017",
+            "SAL-00024",
+            "SAL-00033",
+            "SAL-00050",
+            "SAL-00053",
+            "SAL-00074",
+            "SAL-00083",
+            "SAL-00092",
+            "SAL-00103",
+            "SAL-00104"
+          ]
+        },
+        {
+          "base_amount": null,
+          "category": "food",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": null,
+          "is_recurring_charge": false,
+          "kind": "oneoff",
+          "merchant": "Swiggy",
+          "occurrences": 16,
+          "plan": null,
+          "price_change": null,
+          "series_id": "swiggy_food",
+          "txn_ids": [
+            "SAL-00009",
+            "SAL-00010",
+            "SAL-00029",
+            "SAL-00037",
+            "SAL-00041",
+            "SAL-00045",
+            "SAL-00047",
+            "SAL-00051",
+            "SAL-00054",
+            "SAL-00066",
+            "SAL-00068",
+            "SAL-00086",
+            "SAL-00090",
+            "SAL-00097",
+            "SAL-00100",
+            "SAL-00116"
+          ]
+        },
+        {
+          "base_amount": null,
+          "category": "food",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": null,
+          "is_recurring_charge": false,
+          "kind": "oneoff",
+          "merchant": "Zomato",
+          "occurrences": 7,
+          "plan": null,
+          "price_change": null,
+          "series_id": "zomato",
+          "txn_ids": [
+            "SAL-00048",
+            "SAL-00073",
+            "SAL-00075",
+            "SAL-00079",
+            "SAL-00102",
+            "SAL-00107",
+            "SAL-00114"
+          ]
+        },
+        {
+          "base_amount": null,
+          "category": "transport",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": null,
+          "is_recurring_charge": false,
+          "kind": "oneoff",
+          "merchant": "Uber",
+          "occurrences": 12,
+          "plan": null,
+          "price_change": null,
+          "series_id": "uber",
+          "txn_ids": [
+            "SAL-00003",
+            "SAL-00014",
+            "SAL-00027",
+            "SAL-00031",
+            "SAL-00040",
+            "SAL-00044",
+            "SAL-00056",
+            "SAL-00064",
+            "SAL-00085",
+            "SAL-00091",
+            "SAL-00093",
+            "SAL-00110"
+          ]
+        },
+        {
+          "base_amount": null,
+          "category": "transport",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": null,
+          "is_recurring_charge": false,
+          "kind": "oneoff",
+          "merchant": "Indian Oil",
+          "occurrences": 8,
+          "plan": null,
+          "price_change": null,
+          "series_id": "fuel",
+          "txn_ids": [
+            "SAL-00005",
+            "SAL-00022",
+            "SAL-00057",
+            "SAL-00076",
+            "SAL-00080",
+            "SAL-00111",
+            "SAL-00112",
+            "SAL-00115"
+          ]
+        },
+        {
+          "base_amount": null,
+          "category": "groceries",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": null,
+          "is_recurring_charge": false,
+          "kind": "oneoff",
+          "merchant": "DMart",
+          "occurrences": 6,
+          "plan": null,
+          "price_change": null,
+          "series_id": "dmart",
+          "txn_ids": [
+            "SAL-00011",
+            "SAL-00030",
+            "SAL-00055",
+            "SAL-00062",
+            "SAL-00063",
+            "SAL-00109"
+          ]
+        },
+        {
+          "base_amount": 95000.0,
+          "category": "income",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": null,
+          "is_recurring_charge": false,
+          "kind": "credit",
+          "merchant": "Employer salary",
+          "occurrences": 6,
+          "plan": null,
+          "price_change": null,
+          "series_id": "salary",
+          "txn_ids": [
+            "SAL-00001",
+            "SAL-00019",
+            "SAL-00035",
+            "SAL-00059",
+            "SAL-00078",
+            "SAL-00096"
+          ]
+        }
+      ]
+    },
+    "student": {
+      "description": "College student, allowance from parents",
+      "file": "student.csv",
+      "n_transactions": 80,
+      "period": {
+        "end": "2026-11-30",
+        "start": "2026-06-01"
+      },
+      "seed": 17,
+      "series": [
+        {
+          "base_amount": 59.0,
+          "category": "subscription",
+          "expected_ambiguous": true,
+          "expected_reasons": [
+            "price_change"
+          ],
+          "frequency": "monthly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "Spotify",
+          "occurrences": 6,
+          "plan": null,
+          "price_change": {
+            "from": "2026-09-01",
+            "new_amount": 69.0
+          },
+          "series_id": "spotify",
+          "txn_ids": [
+            "STU-00005",
+            "STU-00017",
+            "STU-00031",
+            "STU-00043",
+            "STU-00057",
+            "STU-00073"
+          ]
+        },
+        {
+          "base_amount": 149.0,
+          "category": "subscription",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": "monthly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "Netflix",
+          "occurrences": 6,
+          "plan": null,
+          "price_change": null,
+          "series_id": "netflix",
+          "txn_ids": [
+            "STU-00009",
+            "STU-00021",
+            "STU-00035",
+            "STU-00046",
+            "STU-00061",
+            "STU-00076"
+          ]
+        },
+        {
+          "base_amount": 299.0,
+          "category": "telecom",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": "monthly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "Jio",
+          "occurrences": 7,
+          "plan": null,
+          "price_change": null,
+          "series_id": "jio",
+          "txn_ids": [
+            "STU-00002",
+            "STU-00013",
+            "STU-00027",
+            "STU-00038",
+            "STU-00051",
+            "STU-00065",
+            "STU-00077"
+          ]
+        },
+        {
+          "base_amount": 8000.0,
+          "category": "rent",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": "monthly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "Sunrise PG Hostel",
+          "occurrences": 6,
+          "plan": null,
+          "price_change": null,
+          "series_id": "hostel_rent",
+          "txn_ids": [
+            "STU-00006",
+            "STU-00018",
+            "STU-00033",
+            "STU-00044",
+            "STU-00058",
+            "STU-00074"
+          ]
+        },
+        {
+          "base_amount": 799.0,
+          "category": "subscription",
+          "expected_ambiguous": true,
+          "expected_reasons": [
+            "single_occurrence",
+            "mixed_merchant"
+          ],
+          "frequency": "yearly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "Amazon",
+          "occurrences": 1,
+          "plan": "Prime Lite",
+          "price_change": null,
+          "series_id": "amazon_prime",
+          "txn_ids": [
+            "STU-00022"
+          ]
+        },
+        {
+          "base_amount": 99.0,
+          "category": "subscription",
+          "expected_ambiguous": true,
+          "expected_reasons": [
+            "mixed_merchant"
+          ],
+          "frequency": "monthly",
+          "is_recurring_charge": true,
+          "kind": "recurring",
+          "merchant": "Swiggy",
+          "occurrences": 6,
+          "plan": "Swiggy One Lite",
+          "price_change": null,
+          "series_id": "swiggy_one",
+          "txn_ids": [
+            "STU-00007",
+            "STU-00019",
+            "STU-00034",
+            "STU-00045",
+            "STU-00059",
+            "STU-00075"
+          ]
+        },
+        {
+          "base_amount": null,
+          "category": "food",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": null,
+          "is_recurring_charge": false,
+          "kind": "oneoff",
+          "merchant": "Swiggy",
+          "occurrences": 16,
+          "plan": null,
+          "price_change": null,
+          "series_id": "swiggy_food",
+          "txn_ids": [
+            "STU-00010",
+            "STU-00020",
+            "STU-00025",
+            "STU-00028",
+            "STU-00030",
+            "STU-00032",
+            "STU-00036",
+            "STU-00037",
+            "STU-00042",
+            "STU-00048",
+            "STU-00052",
+            "STU-00056",
+            "STU-00063",
+            "STU-00066",
+            "STU-00068",
+            "STU-00069"
+          ]
+        },
+        {
+          "base_amount": null,
+          "category": "shopping",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": null,
+          "is_recurring_charge": false,
+          "kind": "oneoff",
+          "merchant": "Amazon",
+          "occurrences": 4,
+          "plan": null,
+          "price_change": null,
+          "series_id": "amazon_shop",
+          "txn_ids": [
+            "STU-00003",
+            "STU-00023",
+            "STU-00064",
+            "STU-00071"
+          ]
+        },
+        {
+          "base_amount": null,
+          "category": "transport",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": null,
+          "is_recurring_charge": false,
+          "kind": "oneoff",
+          "merchant": "Uber",
+          "occurrences": 14,
+          "plan": null,
+          "price_change": null,
+          "series_id": "uber",
+          "txn_ids": [
+            "STU-00004",
+            "STU-00008",
+            "STU-00011",
+            "STU-00012",
+            "STU-00015",
+            "STU-00024",
+            "STU-00026",
+            "STU-00039",
+            "STU-00040",
+            "STU-00047",
+            "STU-00053",
+            "STU-00060",
+            "STU-00078",
+            "STU-00080"
+          ]
+        },
+        {
+          "base_amount": null,
+          "category": "food",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": null,
+          "is_recurring_charge": false,
+          "kind": "oneoff",
+          "merchant": "Third Wave Coffee",
+          "occurrences": 7,
+          "plan": null,
+          "price_change": null,
+          "series_id": "cafe",
+          "txn_ids": [
+            "STU-00016",
+            "STU-00049",
+            "STU-00050",
+            "STU-00055",
+            "STU-00062",
+            "STU-00067",
+            "STU-00079"
+          ]
+        },
+        {
+          "base_amount": null,
+          "category": "education",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": null,
+          "is_recurring_charge": false,
+          "kind": "oneoff",
+          "merchant": "Sapna Book House",
+          "occurrences": 1,
+          "plan": null,
+          "price_change": null,
+          "series_id": "books",
+          "txn_ids": [
+            "STU-00070"
+          ]
+        },
+        {
+          "base_amount": 15000.0,
+          "category": "income",
+          "expected_ambiguous": false,
+          "expected_reasons": [],
+          "frequency": null,
+          "is_recurring_charge": false,
+          "kind": "credit",
+          "merchant": "Parent transfer",
+          "occurrences": 6,
+          "plan": null,
+          "price_change": null,
+          "series_id": "allowance",
+          "txn_ids": [
+            "STU-00001",
+            "STU-00014",
+            "STU-00029",
+            "STU-00041",
+            "STU-00054",
+            "STU-00072"
+          ]
+        }
+      ]
+    }
+  }
+}
