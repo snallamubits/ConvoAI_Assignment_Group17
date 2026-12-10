@@ -64,6 +64,18 @@ def test_find_in_text_typos_keywords_and_restriction(norm):
     assert norm.find_in_text("cancel the emi") == ["HDFC Bank Loan", "SBI Home Loan"]
 
 
+def test_every_generated_debit_normalises_to_its_truth_merchant(norm, generated):
+    import csv
+
+    out, truth = generated
+    for profile, p in truth["profiles"].items():
+        expected = {t: s["merchant"] for s in p["series"] for t in s["txn_ids"]}
+        with (out / f"{profile}.csv").open(encoding="utf-8") as fh:
+            for row in csv.DictReader(fh):
+                if row["type"] == "debit":
+                    assert norm.normalise(row["description"]).canonical == expected[row["txn_id"]]
+
+
 # ----------------------------------------------------------------------------- entities
 @pytest.mark.parametrize(
     ("text", "amount"),
@@ -265,3 +277,92 @@ def test_every_labelled_state_change_utterance_has_its_cue():
             if missing_required_cue(Intent(y), x.lower())
         ]
         assert blocked == [], name
+
+
+def test_single_llm_run_reports_no_std():
+    """One run (the default, to fit the free-tier quota) must not claim std = 0."""
+    from recurtrack.config import load_settings
+    from scripts.build_evidence import _mean_std_text
+    from scripts.evaluate_llm_nlu import evaluate
+
+    report = evaluate(load_settings(None, environ={"LLM_PROVIDER": "mock"}), runs=1, min_interval=0)
+    accuracy = report["summary"]["hybrid"]["accuracy"]
+    assert accuracy["std"] is None
+    assert _mean_std_text(accuracy, "m", 1).endswith("(m, 1 run)") and "±" not in _mean_std_text(
+        accuracy, "m", 1
+    )
+
+
+def test_llm_evaluation_pipeline_with_mock_reuses_llm_answers():
+    """evaluate_llm_nlu: hybrid sends exactly the low-confidence turns to the LLM, and its
+    calls are answered from the LLM-only pass (one real call per eval utterance per run)."""
+    from recurtrack.config import load_settings
+    from scripts.evaluate_llm_nlu import evaluate
+
+    report = evaluate(load_settings(None, environ={"LLM_PROVIDER": "mock"}), runs=2, min_interval=0)
+    hybrid = report["summary"]["hybrid"]
+    assert report["n_eval"] == 128 and report["runs"] == 2
+    assert hybrid["llm_turns"] == {"mean": 33.0, "std": 0.0}  # turns below threshold 0.50
+    assert report["llm_stats"]["calls"] == 2 * 128  # no double-paying for hybrid
+    assert 0 <= hybrid["accuracy"]["mean"] <= 1
+
+
+def test_llm_evaluation_client_never_skips_calls_and_retries_patiently():
+    """A measurement must not use the app's circuit breaker (first live run: 0.13 'accuracy')."""
+    from recurtrack.config import load_settings
+    from scripts.evaluate_llm_nlu import EVAL_MAX_RETRIES, evaluation_client
+
+    client = evaluation_client(load_settings(None, environ={"LLM_PROVIDER": "mock"}))
+    assert client.breaker_threshold >= 10**6
+    assert client.max_retries == EVAL_MAX_RETRIES >= 5 and client.backoff_seconds >= 2
+
+
+def test_llm_evaluation_with_provider_failures_is_invalid_and_not_written(monkeypatch):
+    """Rate-limited runs are refused, never written to metrics.json as LLM accuracy."""
+    import scripts.evaluate_llm_nlu as ev
+
+    run = {"llm_only": {"provider_failures": 3}, "hybrid": {}}
+    report = {"runs": 1, "n_eval": 128, "summary": {}, "per_run": [run]}
+    monkeypatch.setattr(ev, "evaluate", lambda *args, **kwargs: report)
+    gemini = ev.load_settings(None, environ={"LLM_PROVIDER": "gemini", "GOOGLE_API_KEY": "AIza-t"})
+    monkeypatch.setattr(ev, "load_settings", lambda *args, **kwargs: gemini)
+    monkeypatch.setattr(ev, "write_metrics", lambda *a: pytest.fail("must not write"))
+    with pytest.raises(SystemExit, match="INVALID: 3 of 128"):
+        ev.main(["--llm", "gemini"])
+    assert ev.provider_failures(report) == 3
+
+
+def test_llm_evaluation_reports_progress_and_excludes_pacing_from_latency():
+    """Long paced runs must show progress; latency must be the provider's, not the wait."""
+    from recurtrack.config import load_settings
+    from scripts.evaluate_llm_nlu import evaluate
+
+    lines: list[str] = []
+    settings = load_settings(None, environ={"LLM_PROVIDER": "mock"})
+    report = evaluate(settings, runs=1, min_interval=0.05, limit=3, progress=lines.append)
+    assert len(lines) == 1 + 3 and lines[-1].startswith("[run 1/1] 3/3 ok")
+    assert report["n_eval"] == 3 and report["limit"] == 3
+    assert report["summary"]["llm_only"]["latency_ms_mean"]["mean"] < 40  # 50 ms pacing excluded
+
+
+def test_llm_evaluation_smoke_test_is_never_written(monkeypatch, capsys):
+    import scripts.evaluate_llm_nlu as ev
+
+    run = {"llm_only": {"provider_failures": 0}, "hybrid": {}}
+    report = {"runs": 1, "n_eval": 10, "summary": {}, "per_run": [run]}
+    monkeypatch.setattr(ev, "evaluate", lambda *args, **kwargs: report)
+    gemini = ev.load_settings(None, environ={"LLM_PROVIDER": "gemini", "GOOGLE_API_KEY": "AIza-t"})
+    monkeypatch.setattr(ev, "load_settings", lambda *args, **kwargs: gemini)
+    monkeypatch.setattr(ev, "write_metrics", lambda *a: pytest.fail("must not write"))
+    ev.main(["--llm", "gemini", "--limit", "10"])
+    assert "not written" in capsys.readouterr().out
+
+
+def test_llm_evaluation_refuses_a_provider_without_its_key(monkeypatch):
+    """--llm groq with only a Gemini key must stop, not silently evaluate Gemini."""
+    import scripts.evaluate_llm_nlu as ev
+
+    gemini = ev.load_settings(None, environ={"LLM_PROVIDER": "groq", "GOOGLE_API_KEY": "AIza-t"})
+    monkeypatch.setattr(ev, "load_settings", lambda *args, **kwargs: gemini)
+    with pytest.raises(SystemExit, match="needs GROQ_API_KEY"):
+        ev.main(["--llm", "groq"])
