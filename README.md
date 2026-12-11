@@ -6,7 +6,7 @@ total. BITS Pilani WILP, S1-26_AIMLCZG521, Appendix A project #17.
 
 - **Repository:** https://github.com/snallamubits/ConvoAI_Assignment_Group17
 - **Phase I submission:** tag `assignment-1`
-- **Technical report:** `docs/RecurTrack_Technical_Report_Final.pdf`
+- **Technical report:** `docs/04_RecurTrack_Technical_Report_Final.pdf`
 
 All data is synthetic. The app never connects to a bank and never cancels or pays anything.
 
